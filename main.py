@@ -1,10 +1,16 @@
 import os
 
-LINE = (
-    "Sunburn fades in a week \u2014 unless you're a vampire, "
-    "in which case it's forever. Buy the sunscreen: "
-    "it's cheaper than eternity."
-)
+# Angle: for a vampire a sunburn never fades, so the pitch is cost —
+# eternity is expensive, sunscreen is cheap.
+HOOK = "Sunburn fades in a week \u2014 unless you're a vampire, "
+PITCH = "in which case it's forever. Buy the sunscreen: "
+PUNCHLINE = "it's cheaper than eternity."
+
+LINE = HOOK + PITCH + PUNCHLINE
+
+# Gate: a one-liner must be one line of 1-199 chars.
+assert 1 <= len(LINE) <= 199, f"one-liner is {len(LINE)} chars (limit 199)"
+assert "\n" not in LINE, "one-liner must be a single line"
 
 
 def main():
